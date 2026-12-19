@@ -1,12 +1,13 @@
 import { expect, test, type Page } from "@playwright/test"
 
 type ResponsiveNumber = number | Record<string, number | null>
+type ResponsiveStart = number | "auto" | Record<string, number | "auto">
 
 type ItemConfig = {
   span?: ResponsiveNumber
-  start?: ResponsiveNumber
+  start?: ResponsiveStart
   rowSpan?: ResponsiveNumber
-  rowStart?: ResponsiveNumber
+  rowStart?: ResponsiveStart
   as?: string
   className?: string
   nested?: {
@@ -427,6 +428,63 @@ test.describe("Breakpoint activation", () => {
       expect(await widthOf(page, "item-0")).toBeCloseTo(W(6, 400, 32), 0)
     })
   }
+})
+
+test.describe("Resetting to auto", () => {
+  test('start: { md: 7, lg: "auto" } returns to normal flow at lg', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 800, height: 800 })
+    await loadFixture(page, {
+      containerWidth: 600,
+      items: [
+        { span: 3 },
+        { span: { base: 12, md: 3 }, start: { md: 7, lg: "auto" } },
+        { span: 3 },
+      ],
+    })
+    const containerLeft = await leftOf(page, "grid-container")
+    const offset = async (id: string) =>
+      (await leftOf(page, id)) - containerLeft
+    expect(await offset("item-1")).toBeCloseTo(START_PX(7, 600, 32), 0)
+
+    await page.setViewportSize({ width: 1100, height: 800 })
+    expect(await offset("item-1")).toBeCloseTo(START_PX(4, 600, 32), 0)
+    expect(await offset("item-2")).toBeCloseTo(START_PX(7, 600, 32), 0)
+  })
+
+  test("span is no longer capped once start resets to auto", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 800, height: 800 })
+    await loadFixture(page, {
+      containerWidth: 600,
+      items: [{ start: { md: 7, lg: "auto" } }],
+    })
+    expect(await widthOf(page, "item-0")).toBeCloseTo(W(6, 600, 32), 0)
+
+    await page.setViewportSize({ width: 1100, height: 800 })
+    expect(await widthOf(page, "item-0")).toBeCloseTo(600, 0)
+  })
+
+  test('rowStart: { md: 2, lg: "auto" } returns to the first row at lg', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 800, height: 800 })
+    await loadFixture(page, {
+      containerWidth: 600,
+      items: [{ span: 6 }, { span: 6, rowStart: { md: 2, lg: "auto" } }],
+    })
+    expect(await topOf(page, "item-1")).toBeGreaterThan(
+      await topOf(page, "item-0"),
+    )
+
+    await page.setViewportSize({ width: 1100, height: 800 })
+    expect(await topOf(page, "item-1")).toBeCloseTo(
+      await topOf(page, "item-0"),
+      0,
+    )
+  })
 })
 
 test.describe("Gap shorthand vs axis precedence", () => {

@@ -56,6 +56,14 @@ import { Grid, GridColumn } from "@/components/ui/grid"
 </Grid>
 ```
 
+Values carry up to larger breakpoints. Use `"auto"` to return a column to normal flow:
+
+```tsx
+<GridColumn span={{ md: 6, lg: 3 }} start={{ md: 7, lg: "auto" }}>
+  Offset on md only
+</GridColumn>
+```
+
 ## API
 
 ### `<Grid>`
@@ -69,13 +77,13 @@ import { Grid, GridColumn } from "@/components/ui/grid"
 
 ### `<GridColumn>`
 
-| Prop       | Type                            | Default | Notes                                                                                                                                 |
-| ---------- | ------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `span`     | `ResponsiveValue<GridSpan>`     | `12`    | Columns to span (1–12). Use `0` to hide at a breakpoint.                                                                              |
-| `start`    | `ResponsiveValue<GridStart>`    | `auto`  | Column line the column starts on (1–12). Wraps to the next row if it's taken; `span` is capped so it never runs past the last column. |
-| `rowSpan`  | `ResponsiveValue<GridRowSpan>`  | `1`     | Rows to span (1–12)                                                                                                                   |
-| `rowStart` | `ResponsiveValue<GridRowStart>` | `auto`  | Row line the column starts on (1–12)                                                                                                  |
-| `as`       | `GridElement`                   | `"div"` | Element to render                                                                                                                     |
+| Prop       | Type                            | Default | Notes                                                                                                                                                                        |
+| ---------- | ------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `span`     | `ResponsiveValue<GridSpan>`     | `12`    | Columns to span (1–12). Use `0` to hide at a breakpoint.                                                                                                                     |
+| `start`    | `ResponsiveValue<GridStart>`    | `auto`  | Column line the column starts on (1–12). Wraps to the next row if it's taken; `span` is capped so it never runs past the last column. Use `"auto"` to reset at a breakpoint. |
+| `rowSpan`  | `ResponsiveValue<GridRowSpan>`  | `1`     | Rows to span (1–12)                                                                                                                                                          |
+| `rowStart` | `ResponsiveValue<GridRowStart>` | `auto`  | Row line the column starts on (1–12). Use `"auto"` to reset at a breakpoint.                                                                                                 |
+| `as`       | `GridElement`                   | `"div"` | Element to render                                                                                                                                                            |
 
 For visual reordering, pass Tailwind's `order-*` utilities via `className` (e.g. `className="md:order-1"`).
 
@@ -86,9 +94,9 @@ type Breakpoint = "base" | "sm" | "md" | "lg" | "xl" | "2xl"
 type ResponsiveValue<T> = T | Partial<Record<Breakpoint, T>>
 type GapScale = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12
 type GridSpan = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12
-type GridStart = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12
+type GridStart = "auto" | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12
 type GridRowSpan = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12
-type GridRowStart = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12
+type GridRowStart = "auto" | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12
 type GridElement = "div" | "section"
 ```
 

@@ -320,9 +320,9 @@ export default function Page() {
 type ResponsiveValue<T> = T | Partial<Record<Breakpoint, T>>
 type GapScale           = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12
 type GridSpan           = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12
-type GridStart          = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12
+type GridStart          = "auto" | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12
 type GridRowSpan        = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12
-type GridRowStart       = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12
+type GridRowStart       = "auto" | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12
 type GridElement        = "div" | "section"`}
         />
 
@@ -437,7 +437,8 @@ type GridElement        = "div" | "section"`}
                 <TableCell>
                   Column line the column starts on (1–12). Wraps to the next row
                   if that column is taken; <code>span</code> is capped so it
-                  never runs past the last column.
+                  never runs past the last column. Use{" "}
+                  <code>&quot;auto&quot;</code> to reset at a breakpoint.
                 </TableCell>
               </TableRow>
               <TableRow>
@@ -462,7 +463,10 @@ type GridElement        = "div" | "section"`}
                 <TableCell>
                   <code>auto</code>
                 </TableCell>
-                <TableCell>Row line the column starts on (1–12)</TableCell>
+                <TableCell>
+                  Row line the column starts on (1–12). Use{" "}
+                  <code>&quot;auto&quot;</code> to reset at a breakpoint.
+                </TableCell>
               </TableRow>
               <TableRow>
                 <TableCell>

@@ -4,11 +4,12 @@ import { cn } from "@/lib/utils"
 
 export type Breakpoint = "base" | "sm" | "md" | "lg" | "xl" | "2xl"
 export type ResponsiveValue<T> = T | Partial<Record<Breakpoint, T>>
+type GridLine = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12
 export type GapScale = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12
 export type GridSpan = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12
-export type GridStart = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12
+export type GridStart = "auto" | GridLine
 export type GridRowSpan = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12
-export type GridRowStart = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12
+export type GridRowStart = "auto" | GridLine
 export type GridElement = "div" | "section"
 
 type ElementProps = { as?: GridElement } & React.ComponentProps<"section">
@@ -98,7 +99,7 @@ function cssVars(
 
 function fitSpans(
   spans: Resolved<GridSpan>,
-  starts: Resolved<GridStart | "auto">,
+  starts: Resolved<GridStart>,
 ): Resolved<number> {
   const fitted: Resolved<number> = { ...spans }
   for (const bp of BREAKPOINTS) {
@@ -152,7 +153,7 @@ function GridColumn({
   ...props
 }: GridColumnProps) {
   const spans = resolve<GridSpan>(span, COLUMNS)
-  const starts = resolve<GridStart | "auto">(start, "auto")
+  const starts = resolve<GridStart>(start, "auto")
   const placesRow = rowSpan != null || rowStart != null
 
   const hiddenAt = BREAKPOINTS.filter((bp) => spans[bp] === 0)
@@ -177,7 +178,7 @@ function GridColumn({
           ...cssVars("--grid-row-span", resolve<GridRowSpan>(rowSpan, 1)),
           ...cssVars(
             "--grid-row-start",
-            resolve<GridRowStart | "auto">(rowStart, "auto"),
+            resolve<GridRowStart>(rowStart, "auto"),
           ),
         }),
         ...style,
