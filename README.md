@@ -20,6 +20,7 @@ Grid brings a 12-column grid system to Tailwind, built on CSS grid: `Grid` for c
 - React 19+
 - Tailwind CSS v4 (uses the `--spacing` theme token)
 - A project set up with the [shadcn CLI](https://ui.shadcn.com/docs/cli) (`shadcn init` provides `cn` in `@/lib/utils`)
+- Tailwind's default breakpoint names (`sm` to `2xl`) and no class prefix
 
 ## Usage
 
@@ -92,6 +93,12 @@ type GridElement = "div" | "section"
 ```
 
 `base` is the unprefixed default — values apply until `sm` (640px) takes over. So `span={{ md: 6 }}` is full width on mobile, half from `md` up. When both `gap` and `rowGap`/`colGap` are set at the same breakpoint, the per-axis value wins.
+
+### Sizing
+
+Grid fills its parent in normal block layout. Inside a flex container, add `className="w-full"`; otherwise it shrinks to fit its content and comes out too narrow. In an absolutely positioned parent, set a width on the parent.
+
+The column gap is capped at 1/12 of the grid's width so 12 columns always fit. The default 32px gap starts shrinking below 384px.
 
 ### Props vs `className`
 

@@ -69,9 +69,11 @@ function toRecord<T>(
   value: ResponsiveValue<T> | undefined,
 ): Partial<Record<Breakpoint, T>> {
   if (value == null) return {}
-  return typeof value === "object"
-    ? (value as Partial<Record<Breakpoint, T>>)
-    : { base: value }
+  if (typeof value !== "object") return { base: value }
+  // Drop unset breakpoints so spreading rowGap/colGap over gap keeps gap's value.
+  return Object.fromEntries(
+    Object.entries(value).filter(([, v]) => v != null),
+  ) as Partial<Record<Breakpoint, T>>
 }
 
 function resolve<T>(

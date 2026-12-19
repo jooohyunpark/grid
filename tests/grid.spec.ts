@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test"
 
-type ResponsiveNumber = number | Record<string, number>
+type ResponsiveNumber = number | Record<string, number | null>
 
 type ItemConfig = {
   span?: ResponsiveNumber
@@ -448,6 +448,24 @@ test.describe("Gap shorthand vs axis precedence", () => {
       items: [{ span: 6 }, { span: 6 }],
     })
     expect(await widthOf(page, "item-0")).toBeCloseTo(300, 0)
+  })
+
+  test("an unset breakpoint in rowGap / colGap falls back to gap", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1024, height: 800 })
+    // JSON drops undefined, so null stands in for an unset value.
+    await loadFixture(page, {
+      containerWidth: 600,
+      gap: { base: 2, md: 8 },
+      rowGap: { base: 1, md: null },
+      colGap: { base: 1, md: null },
+      items: [{ span: 6 }, { span: 6 }, { span: 6 }],
+    })
+    expect(await widthOf(page, "item-0")).toBeCloseTo(W(6, 600, 32), 0)
+    expect(
+      (await topOf(page, "item-2")) - (await topOf(page, "item-0")),
+    ).toBeCloseTo(40 + 32, 0)
   })
 
   test("shorthand gap applies to both axes (row spacing)", async ({ page }) => {
