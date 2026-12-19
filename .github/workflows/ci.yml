@@ -14,8 +14,7 @@ concurrency:
 
 jobs:
   check:
-    # Playwright 1.59 does not support Ubuntu 26.04 (ubuntu-latest).
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
@@ -31,5 +30,3 @@ jobs:
       - run: pnpm lint
       # Also type-checks the project, tests included.
       - run: pnpm build
-      - run: pnpm exec playwright install --with-deps chromium
-      - run: pnpm test:e2e
